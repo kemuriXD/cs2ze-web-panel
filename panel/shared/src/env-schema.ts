@@ -153,7 +153,7 @@ export const ENV_SCHEMA: EnvKeySpec[] = [
   b("CS2FIXES_CVARWHITELIST_ENABLE", "gameplay", "Cvar whitelist", "cs2f_cvarwhitelist_enable", "1"),
   b("CS2FIXES_VOTEMANAGER_ENABLE", "voting", "Vote manager", "cs2f_votemanager_enable", "1"),
   b("CS2FIXES_BLOCK_NAV_LOOKUP", "gameplay", "Block nav lookup", "cs2f_block_nav_lookup", "1"),
-  b("CS2FIXES_FLASHLIGHT_ENABLE", "gameplay", "Flashlight", "cs2f_flashlight_enable", "1"),
+  { key: "CS2FIXES_FLASHLIGHT_ENABLE", group: "gameplay", label: "Flashlight", description: "0 off, 1 light (limited vertical movement), 2 particle (needs the particle in a client addon; angle, brightness, color and distance cvars do not apply)", type: "select", options: ["0", "1", "2"], default: "1", cvar: "cs2f_flashlight_enable" },
   b("CS2FIXES_FLASHLIGHT_SHADOWS", "gameplay", "Flashlight shadows", "cs2f_flashlight_shadows", "0"),
   b("CS2FIXES_FLASHLIGHT_TRANSMIT_OTHERS", "gameplay", "Flashlight visible to others", "cs2f_flashlight_transmit_others", "1"),
   b("CS2FIXES_INFINITE_RESERVE_AMMO", "gameplay", "Infinite reserve ammo", "cs2f_infinite_reserve_ammo", "1"),
