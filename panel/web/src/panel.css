@@ -86,6 +86,8 @@ input[inputmode="numeric"] { font-family: var(--font-mono); font-variant-ligatur
 .running { animation: pulse 1.5s ease-in-out infinite; }
 
 .game-snapshot { gap: 1.25rem; margin-top: .85rem; }
+.game-snapshot .connect-button { display: inline-flex; width: fit-content; margin-top: .75rem; }
+.game-snapshot .connect-button svg { width: 14px; height: 14px; }
 .game-snapshot dl div, .job-meta div, .drift-list > div { border-color: var(--border); border-radius: var(--radius-md); background: var(--secondary); }
 .plugin-list span { border-color: var(--border); background: var(--secondary); }
 .job-output, .log-output, .console-output { border-color: var(--border); background: hsl(240 8% 7%); color: hsl(0 0% 86%); }

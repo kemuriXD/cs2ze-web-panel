@@ -425,9 +425,12 @@ function SetupProgress({ progress }: { progress: NonNullable<ServerStatus["setup
 
 function GameSnapshot({ status }: { status: ServerStatus | undefined }): ReactNode {
   const game = status?.game;
+  // The game server is reached on the same host as the panel; only the port differs.
+  const connectPort = game?.publicAddress?.match(/:(\d+)$/)?.[1] ?? "27015";
+  const connectTarget = `${window.location.hostname}:${connectPort}`;
   return (
     <Card className="game-snapshot panel-card">
-      <div><p className="eyebrow">Live game</p><h2>{game?.currentMap ?? (status?.rcon.connected ? "Map not reported yet" : "Waiting for RCON")}</h2><span className={`status ${status?.rcon.connected ? "good" : "quiet"}`}><i />{status?.rcon.connected ? "RCON connected" : status?.rcon.error ?? "RCON unavailable"}</span></div>
+      <div><p className="eyebrow">Live game</p><h2>{game?.currentMap ?? (status?.rcon.connected ? "Map not reported yet" : "Waiting for RCON")}</h2><span className={`status ${status?.rcon.connected ? "good" : "quiet"}`}><i />{status?.rcon.connected ? "RCON connected" : status?.rcon.error ?? "RCON unavailable"}</span><Button asChild variant="outline" size="sm" className="connect-button"><a href={`steam://connect/${connectTarget}`} title={`Opens Counter-Strike 2 and connects to ${connectTarget}`}><Play />Connect</a></Button></div>
       <dl>
         <div><dt>Players</dt><dd>{game ? `${game.players} + ${game.bots} bots / ${game.maxPlayers}` : "—"}</dd></div>
         <div><dt>Time left</dt><dd>{formatClock(game?.timeleftSeconds)}</dd></div>
@@ -654,7 +657,7 @@ function SettingField({ spec, value, configured, visible, clearing, revealing, e
       ? <NativeSelect id={id} value={value} disabled={spec.panelManaged} onChange={(event) => onChange(event.target.value)}>{spec.options?.map((option) => <option value={option} key={option}>{option}</option>)}</NativeSelect>
       : <div className="field-input-row"><Input id={id} type={spec.secret && !visible ? "password" : spec.type === "number" || spec.type === "float" ? "number" : "text"} value={clearing ? "" : value} min={spec.min} max={spec.max} step={spec.step ?? (spec.type === "float" ? "any" : undefined)} disabled={spec.panelManaged} placeholder={spec.secret && configured && !visible ? "Configured — leave blank to keep" : spec.placeholder} autoComplete="off" onChange={(event) => onChange(event.target.value)} />{spec.secret && <><Button className="icon-action" type="button" title={visible ? "Hide secret" : "Reveal secret"} onClick={onReveal} disabled={revealing}>{visible ? <EyeOff /> : <Eye />}</Button>{configured && <Button className="clear-secret" type="button" onClick={onClear}>Clear</Button>}</>}</div>;
   return <div className={`setting-field ${error ? "invalid" : ""}`}>
-    <div className="field-copy"><Label htmlFor={id}>{spec.label}</Label><code>{spec.key}</code>{spec.description && <p>{spec.description}</p>}{spec.cvar && <span className="live-label"><Activity />Applies live as {spec.cvar}</span>}{!spec.cvar && !spec.panelManaged && <span className="restart-label"><RefreshCw />Requires restart</span>}</div>
+    <div className="field-copy"><Label htmlFor={id}>{spec.label}</Label><code>{spec.key}</code>{spec.description && <p>{spec.description}</p>}{spec.cvar && <span className="live-label"><Activity />Applies live as {spec.cvar}; restart to keep it after a map change</span>}{!spec.cvar && !spec.panelManaged && <span className="restart-label"><RefreshCw />Requires restart</span>}</div>
     <div className="field-control">{control}{error && <small className="field-error">{error}</small>}{spec.panelManaged && <small>Managed elsewhere and read-only.</small>}</div>
   </div>;
 }
