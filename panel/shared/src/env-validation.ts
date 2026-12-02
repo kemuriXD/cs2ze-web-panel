@@ -17,6 +17,11 @@ function warning(message: string, keys: string[]): CompatFinding {
   return { severity: "warning", message, keys };
 }
 
+function isIpv4(value: string): boolean {
+  const parts = value.split(".");
+  return parts.length === 4 && parts.every((part) => /^(0|[1-9][0-9]{0,2})$/.test(part) && Number(part) <= 255);
+}
+
 function validateTypedValue(spec: EnvKeySpec, value: string): string | null {
   const safe = envValue.safeParse(value);
   if (!safe.success) return safe.error.issues[0]?.message ?? "Invalid value";
@@ -65,6 +70,10 @@ export function validateEnvRecord(env: Record<string, string>): CompatFinding[] 
     if (!value) continue;
     const parsed = workshopIdLike.safeParse(value);
     if (!parsed.success) findings.push(error("Workshop ID must be a positive integer", [key]));
+  }
+
+  if (env.CS2_BIND_ADDR && !isIpv4(env.CS2_BIND_ADDR)) {
+    findings.push(error("Published host address must be an IPv4 address, or empty for all interfaces", ["CS2_BIND_ADDR"]));
   }
 
   const ports = new Map<number, string[]>();

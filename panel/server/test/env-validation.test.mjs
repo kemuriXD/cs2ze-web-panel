@@ -41,6 +41,14 @@ test("shared env validation refuses unknown and panel-managed keys", () => {
   assert.match(validateEnvPatch(valid, { CS2_ADMIN_STEAMID: "76561198000000000" })[0].message, /managed/);
 });
 
+test("shared env validation accepts only an IPv4 address or nothing as the published host address", () => {
+  assert.deepEqual(validateEnvPatch(valid, { CS2_BIND_ADDR: "" }), []);
+  assert.deepEqual(validateEnvPatch(valid, { CS2_BIND_ADDR: "127.0.0.1" }), []);
+  for (const bad of ["localhost", "256.0.0.1", "1.2.3", "1.2.3.4:27015", "01.2.3.4"]) {
+    assert.ok(validateEnvPatch(valid, { CS2_BIND_ADDR: bad }).some((finding) => /IPv4 address/.test(finding.message)), bad);
+  }
+});
+
 test("shared env validation warns when CS2Fixes voting has no startup collection hook", () => {
   const findings = validateEnvRecord({ ...valid, CS2_HOST_WORKSHOP_COLLECTION: "" });
   assert.ok(findings.some((finding) => finding.severity === "warning" && /map voting needs a workshop collection/.test(finding.message)));

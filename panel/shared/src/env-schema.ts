@@ -86,6 +86,7 @@ export const ENV_SCHEMA: EnvKeySpec[] = [
   { key: "STOP_GRACE_PERIOD", group: "docker", label: "Stop grace period", type: "string", default: "30s", restartRequired: true, advanced: true },
 
   // ---- Network -------------------------------------------------------------
+  { key: "CS2_BIND_ADDR", group: "network", label: "Published host address", description: "Host address the game and CSTV ports are published on. Empty publishes on all interfaces.", type: "string", default: "", restartRequired: true, advanced: true, placeholder: "0.0.0.0" },
   { key: "CS2_PUBLISHED_PORT", group: "network", label: "Published game port", type: "number", default: "27015", min: 1, max: 65535, restartRequired: true },
   { key: "CS2_RCON_PUBLISHED_PORT", group: "network", label: "Published RCON port", type: "number", default: "27050", min: 1, max: 65535, restartRequired: true },
   { key: "TV_PUBLISHED_PORT", group: "network", label: "Published CSTV port", type: "number", default: "27020", min: 1, max: 65535, restartRequired: true },

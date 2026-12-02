@@ -60,10 +60,10 @@ services:
         target: /opt/cs2ze-config
         read_only: true
     ports:
-      - "${CS2_PUBLISHED_PORT:-27015}:${CS2_PORT:-27015}/tcp"
-      - "${CS2_PUBLISHED_PORT:-27015}:${CS2_PORT:-27015}/udp"
+      - "${CS2_BIND_ADDR:-0.0.0.0}:${CS2_PUBLISHED_PORT:-27015}:${CS2_PORT:-27015}/tcp"
+      - "${CS2_BIND_ADDR:-0.0.0.0}:${CS2_PUBLISHED_PORT:-27015}:${CS2_PORT:-27015}/udp"
       - "127.0.0.1:${CS2_RCON_PUBLISHED_PORT:-27050}:${CS2_RCON_PORT:-27050}/tcp"
-      - "${TV_PUBLISHED_PORT:-27020}:${TV_PORT:-27020}/udp"
+      - "${CS2_BIND_ADDR:-0.0.0.0}:${TV_PUBLISHED_PORT:-27020}:${TV_PORT:-27020}/udp"
 
   cs2-panel:
     build:

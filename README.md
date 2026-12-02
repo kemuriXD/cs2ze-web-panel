@@ -165,6 +165,8 @@ infection is enabled so a fresh installation can be tested alone.
 
 Change the published ports in `.env`. Set `PANEL_BIND_ADDR=127.0.0.1` if the
 panel should only be reachable through a local connection or reverse proxy.
+Set `CS2_BIND_ADDR` to one host address to publish the game and CSTV ports on
+that address only, for example a VPN or LAN interface.
 
 ## Using the panel
 
@@ -301,6 +303,8 @@ Most settings are documented and editable in the panel. A few deployment and
 bootstrapping values are worth knowing before first start:
 
 - `PANEL_BIND_ADDR` and `PANEL_PUBLISHED_PORT` control panel exposure.
+- `CS2_BIND_ADDR` controls which host address the game and CSTV ports are
+  published on. Empty means all interfaces.
 - `DOCKER_GID` must match the group ID of `/var/run/docker.sock` on the host.
 - `CS2_RCONPW` is required for the panel's live status and management features.
 - `CS2_HOST_WORKSHOP_MAP` selects the starting Workshop map.
