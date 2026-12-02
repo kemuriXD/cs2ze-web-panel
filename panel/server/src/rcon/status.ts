@@ -9,6 +9,8 @@ const COMMAND_CACHE_MS = 10 * 60_000;
 let statusCache: { at: number; value: RconStatusResponse } | null = null;
 let pluginCache: { at: number; value: RconStatusResponse["plugins"] } | null = null;
 let commandCache: { at: number; value: RconCommandsResponse } | null = null;
+// Some status replies arrive without the map section; keep the last map seen.
+let lastKnownMap: string | null = null;
 
 export async function getRconStatus(force = false): Promise<RconStatusResponse> {
   const now = Date.now();
@@ -16,6 +18,7 @@ export async function getRconStatus(force = false): Promise<RconStatusResponse> 
 
   const rawStatus = await rcon.tryExec("status");
   if (rawStatus === null) {
+    lastKnownMap = null;
     const value: RconStatusResponse = {
       connected: false,
       error: rcon.error,
@@ -29,6 +32,8 @@ export async function getRconStatus(force = false): Promise<RconStatusResponse> 
   }
 
   const parsed = parseStatus(rawStatus);
+  if (parsed.game.currentMap) lastKnownMap = parsed.game.currentMap;
+  else parsed.game.currentMap = lastKnownMap;
   const timeleft = await rcon.tryExec("c_timeleft", 5_000);
   const nextMap = await rcon.tryExec("c_nextmap", 5_000);
   const who = parsed.players.length > 0 ? await rcon.tryExec("c_who", 5_000) : null;

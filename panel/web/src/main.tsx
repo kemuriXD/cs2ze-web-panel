@@ -427,7 +427,7 @@ function GameSnapshot({ status }: { status: ServerStatus | undefined }): ReactNo
   const game = status?.game;
   return (
     <Card className="game-snapshot panel-card">
-      <div><p className="eyebrow">Live game</p><h2>{game?.currentMap ?? "Waiting for RCON"}</h2><span className={`status ${status?.rcon.connected ? "good" : "quiet"}`}><i />{status?.rcon.connected ? "RCON connected" : status?.rcon.error ?? "RCON unavailable"}</span></div>
+      <div><p className="eyebrow">Live game</p><h2>{game?.currentMap ?? (status?.rcon.connected ? "Map not reported yet" : "Waiting for RCON")}</h2><span className={`status ${status?.rcon.connected ? "good" : "quiet"}`}><i />{status?.rcon.connected ? "RCON connected" : status?.rcon.error ?? "RCON unavailable"}</span></div>
       <dl>
         <div><dt>Players</dt><dd>{game ? `${game.players} + ${game.bots} bots / ${game.maxPlayers}` : "—"}</dd></div>
         <div><dt>Time left</dt><dd>{formatClock(game?.timeleftSeconds)}</dd></div>
