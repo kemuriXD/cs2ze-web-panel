@@ -222,6 +222,24 @@
     cp -a "$source" "$target"
   }
 
+  # CS2Fixes v2.2 reads the ZombieReborn weapon and hitgroup settings from JSONC and only converts
+  # the old KeyValues cfg when the JSONC file is missing, so a cfg copied in afterwards is ignored.
+  # Follow the format the installed archive ships.
+  sync_zr_keyvalue_config() {
+    local name="$1"
+    local zr_source="$config_source/cs2fixes/zr"
+    local zr_target="$csgo_dir/addons/cs2fixes/configs/zr"
+
+    if [ ! -f "$zr_target/$name.jsonc.example" ]; then
+      copy_managed_config "$zr_source/$name.cfg" "$zr_target/$name.cfg"
+      return
+    fi
+    copy_managed_config "$zr_source/$name.jsonc" "$zr_target/$name.jsonc"
+    if [ -f "$zr_source/$name.cfg" ]; then
+      log "note: this CS2Fixes release reads zr/$name.jsonc; zr/$name.cfg is no longer applied"
+    fi
+  }
+
   sync_managed_configs() {
     [ -d "$config_source" ] || {
       log "managed config directory not mounted: $config_source"
@@ -238,10 +256,8 @@
       "$csgo_dir/addons/cs2fixes/configs/discordbots.jsonc"
     copy_managed_config "$config_source/cs2fixes/zr/playerclass.jsonc" \
       "$csgo_dir/addons/cs2fixes/configs/zr/playerclass.jsonc"
-    copy_managed_config "$config_source/cs2fixes/zr/weapons.cfg" \
-      "$csgo_dir/addons/cs2fixes/configs/zr/weapons.cfg"
-    copy_managed_config "$config_source/cs2fixes/zr/hitgroups.cfg" \
-      "$csgo_dir/addons/cs2fixes/configs/zr/hitgroups.cfg"
+    sync_zr_keyvalue_config weapons
+    sync_zr_keyvalue_config hitgroups
 
     if [ -d "$config_source/cs2fixes/maps" ]; then
       mkdir -p "$cs2fixes_cfg_dir/maps"

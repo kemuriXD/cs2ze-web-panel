@@ -283,8 +283,8 @@ Important managed files include:
 - `server-config/cs2fixes/admins.jsonc`
 - `server-config/cs2fixes/cvar_whitelist.jsonc`
 - `server-config/cs2fixes/zr/playerclass.jsonc`
-- `server-config/cs2fixes/zr/weapons.cfg`
-- `server-config/cs2fixes/zr/hitgroups.cfg`
+- `server-config/cs2fixes/zr/weapons.jsonc` (`weapons.cfg` before CS2Fixes v2.2)
+- `server-config/cs2fixes/zr/hitgroups.jsonc` (`hitgroups.cfg` before CS2Fixes v2.2)
 - `server-config/cs2fixes/maps/`
 - `server-config/stripper/`
 
@@ -373,7 +373,11 @@ shipped). CS2Fixes v2.1 moved
 its cfgs from `cfg/cs2fixes` to `addons/cs2fixes/cfg` and dropped the custom
 `server.cfg`; the installer follows whichever layout the installed archive has,
 and from v2.1 writes the round/map rules into a managed block at the end of
-`addons/cs2fixes/cfg/cs2fixes.cfg`. An existing `.env`
+`addons/cs2fixes/cfg/cs2fixes.cfg`. CS2Fixes v2.2 moved the ZombieReborn
+weapon and hitgroup settings from `weapons.cfg` and `hitgroups.cfg` to JSONC
+files of the same name; the installer syncs whichever format the installed
+archive uses, so settings kept in the old `.cfg` files have to be carried over
+to the `.jsonc` files once. An existing `.env`
 still pinned to the pre-KHook set (Metamod build 1411, CS2Fixes v1.20.1,
 MultiAddonManager v1.5.4, StripperCS2 v1.1.4, ServerListPlayersFix v1.0.8)
 keeps booting, but has to move all five together. Upgrade these components as

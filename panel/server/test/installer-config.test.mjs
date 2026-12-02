@@ -25,6 +25,30 @@ test("installer uses current CS2 warmup controls", async () => {
   assert.match(installer, /ammo_grenade_limit_default %s.*ZE_GRENADE_BUY_LIMIT:-2/);
 });
 
+test("installer syncs the ZombieReborn weapon and hitgroup settings in the installed format", async () => {
+  const installer = await fs.readFile(installerPath, "utf8");
+
+  assert.match(installer, /sync_zr_keyvalue_config weapons/);
+  assert.match(installer, /sync_zr_keyvalue_config hitgroups/);
+  assert.ok(installer.includes('[ ! -f "$zr_target/$name.jsonc.example" ]'));
+  assert.ok(installer.includes('copy_managed_config "$zr_source/$name.jsonc" "$zr_target/$name.jsonc"'));
+  assert.ok(installer.includes('copy_managed_config "$zr_source/$name.cfg" "$zr_target/$name.cfg"'));
+});
+
+test("repository ZombieReborn JSONC defaults are valid JSONC objects", async () => {
+  const { parse } = await import("jsonc-parser");
+  const zrDir = path.resolve(here, "../../../config/cs2fixes/zr");
+  for (const name of ["weapons", "hitgroups"]) {
+    const errors = [];
+    const value = parse(await fs.readFile(path.join(zrDir, `${name}.jsonc`), "utf8"), errors, { allowTrailingComma: true });
+    assert.deepEqual(errors, [], `${name}.jsonc is not valid JSONC`);
+    assert.ok(Object.keys(value).length > 0, `${name}.jsonc has no entries`);
+    for (const [entry, settings] of Object.entries(value)) {
+      assert.equal(typeof settings, "object", `${name}.jsonc entry ${entry} is not an object`);
+    }
+  }
+});
+
 test("installer persists the configured bot convars instead of disabling bots", async () => {
   const installer = await fs.readFile(installerPath, "utf8");
 

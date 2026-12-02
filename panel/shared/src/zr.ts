@@ -131,7 +131,7 @@ export function buildGflPlayerClasses(mode: GflPresetMode = "both"): PlayerClass
 
 export const updatePlayerClassesSchema = z.object({ classes: playerClassesSchema }).strict();
 
-/** weapons.cfg / hitgroups.cfg are Valve KeyValues, modelled loosely. */
+/** Weapon and hitgroup entries: Valve KeyValues before CS2Fixes v2.2, JSONC from then on. Modelled loosely. */
 export const weaponEntrySchema = z.object({
   enabled: z.boolean().optional(),
   knockback: z.number().nonnegative().optional(),
