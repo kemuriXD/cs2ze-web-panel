@@ -49,6 +49,13 @@ test("repository ZombieReborn JSONC defaults are valid JSONC objects", async () 
   }
 });
 
+test("installer syncs EntWatch map configs and writes its toggle", async () => {
+  const installer = await fs.readFile(installerPath, "utf8");
+
+  assert.ok(installer.includes('cp -a "$config_source/cs2fixes/entwatch/." "$csgo_dir/addons/cs2fixes/configs/entwatch/"'));
+  assert.ok(installer.includes("printf 'entwatch_enable %s\\n' \"${CS2FIXES_ENTWATCH_ENABLE:-0}\""));
+});
+
 test("installer persists the configured bot convars instead of disabling bots", async () => {
   const installer = await fs.readFile(installerPath, "utf8");
 

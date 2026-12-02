@@ -286,6 +286,8 @@ Important managed files include:
 - `server-config/cs2fixes/zr/weapons.jsonc` (`weapons.cfg` before CS2Fixes v2.2)
 - `server-config/cs2fixes/zr/hitgroups.jsonc` (`hitgroups.cfg` before CS2Fixes v2.2)
 - `server-config/cs2fixes/maps/`
+- `server-config/cs2fixes/entwatch/maps/` (EntWatch item definitions, one
+  `<map name>.jsonc` per map; turn EntWatch on in the gameplay settings)
 - `server-config/stripper/`
 
 To intentionally adopt a changed repository default, copy only that file from

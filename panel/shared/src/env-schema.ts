@@ -165,6 +165,7 @@ export const ENV_SCHEMA: EnvKeySpec[] = [
   b("CS2FIXES_BLOCK_MOLOTOV_SELF_DMG", "gameplay", "Block molotov self damage", "cs2f_block_molotov_self_dmg", "1"),
   b("CS2FIXES_FIX_BLOCK_DMG", "gameplay", "Fix block damage", "cs2f_fix_block_dmg", "1"),
   b("CS2FIXES_TOPDEFENDER_ENABLE", "gameplay", "Top defender", "cs2f_topdefender_enable", "1"),
+  b("CS2FIXES_ENTWATCH_ENABLE", "gameplay", "EntWatch", "entwatch_enable", "0", "Tracks special map items. Needs a per-map config in server-config/cs2fixes/entwatch/maps/."),
 
   // ---- Voting --------------------------------------------------------------
   { key: "CS2FIXES_RTV_VOTE_DELAY", group: "voting", label: "RTV delay (s)", type: "number", default: "60", min: 0, max: 3600, cvar: "cs2f_rtv_vote_delay" },

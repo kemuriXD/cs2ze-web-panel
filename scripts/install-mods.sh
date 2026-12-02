@@ -263,6 +263,10 @@
       mkdir -p "$cs2fixes_cfg_dir/maps"
       cp -a "$config_source/cs2fixes/maps/." "$cs2fixes_cfg_dir/maps/"
     fi
+    if [ -d "$config_source/cs2fixes/entwatch" ]; then
+      mkdir -p "$csgo_dir/addons/cs2fixes/configs/entwatch"
+      cp -a "$config_source/cs2fixes/entwatch/." "$csgo_dir/addons/cs2fixes/configs/entwatch/"
+    fi
     if [ -d "$config_source/stripper" ]; then
       mkdir -p "$csgo_dir/addons/StripperCS2/maps"
       cp -a "$config_source/stripper/." "$csgo_dir/addons/StripperCS2/maps/"
@@ -498,6 +502,7 @@
       printf 'cs2f_block_molotov_self_dmg %s\n' "${CS2FIXES_BLOCK_MOLOTOV_SELF_DMG:-1}"
       printf 'cs2f_fix_block_dmg %s\n' "${CS2FIXES_FIX_BLOCK_DMG:-1}"
       printf 'cs2f_topdefender_enable %s\n' "${CS2FIXES_TOPDEFENDER_ENABLE:-1}"
+      printf 'entwatch_enable %s\n' "${CS2FIXES_ENTWATCH_ENABLE:-0}"
       printf 'zr_knockback_scale %s\n' "${ZR_KNOCKBACK_SCALE:-5.0}"
       printf 'zr_infect_min_count_req %s\n' "${ZR_INFECT_MIN_COUNT_REQ:-1}"
       printf 'zr_respawn_delay %s\n' "${ZR_RESPAWN_DELAY:-5.0}"
