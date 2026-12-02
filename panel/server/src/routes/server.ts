@@ -8,6 +8,7 @@ import { getJob, getJobs, onJobUpdate, startLifecycleJob } from "../docker/jobs.
 import { parseSetupProgress } from "../docker/setup-progress.js";
 import { getSetupError } from "../project.js";
 import { getRconStatus } from "../rcon/status.js";
+import { readEnvRecord } from "../files/dotenv-edit.js";
 import { assertEnvCanBoot } from "./env.js";
 
 interface ContainerInspect {
@@ -50,7 +51,7 @@ async function serverStatus(): Promise<ServerStatus> {
   if (!inspect) {
     return {
       state: "absent", status: "Container has not been created", health: null,
-      startedAt: null, uptimeSeconds: null, image: "", rcon: { connected: false, error: null },
+      startedAt: null, uptimeSeconds: null, image: "", connectAddress: null, rcon: { connected: false, error: null },
       game: null, plugins: [], diskUsageBytes: null,
       setupProgress: null,
     };
@@ -73,6 +74,9 @@ async function serverStatus(): Promise<ServerStatus> {
       // Status remains useful when Docker cannot provide a log tail.
     }
   }
+  const env = await readEnvRecord().catch(() => ({}) as Record<string, string>);
+  const bindAddr = env.CS2_BIND_ADDR?.trim();
+  const connectAddress = bindAddr ? `${bindAddr}:${env.CS2_PUBLISHED_PORT?.trim() || "27015"}` : null;
   return {
     state,
     status: inspect.State?.Status ?? state,
@@ -80,6 +84,7 @@ async function serverStatus(): Promise<ServerStatus> {
     startedAt,
     uptimeSeconds,
     image: inspect.Config?.Image ?? "",
+    connectAddress,
     rcon: { connected: live?.connected ?? false, error: live?.error ?? null },
     game: live?.game ?? null,
     plugins: live?.plugins ?? [],

@@ -425,9 +425,8 @@ function SetupProgress({ progress }: { progress: NonNullable<ServerStatus["setup
 
 function GameSnapshot({ status }: { status: ServerStatus | undefined }): ReactNode {
   const game = status?.game;
-  // The game server is reached on the same host as the panel; only the port differs.
-  const connectPort = game?.publicAddress?.match(/:(\d+)$/)?.[1] ?? "27015";
-  const connectTarget = `${window.location.hostname}:${connectPort}`;
+  // Prefer the address the game port is published on; a host name the browser resolves may mean nothing to Steam.
+  const connectTarget = status?.connectAddress ?? `${window.location.hostname}:27015`;
   return (
     <Card className="game-snapshot panel-card">
       <div><p className="eyebrow">Live game</p><h2>{game?.currentMap ?? (status?.rcon.connected ? "Map not reported yet" : "Waiting for RCON")}</h2><span className={`status ${status?.rcon.connected ? "good" : "quiet"}`}><i />{status?.rcon.connected ? "RCON connected" : status?.rcon.error ?? "RCON unavailable"}</span><Button asChild variant="outline" size="sm" className="connect-button"><a href={`steam://connect/${connectTarget}`} title={`Opens Counter-Strike 2 and connects to ${connectTarget}`}><Play />Connect</a></Button></div>

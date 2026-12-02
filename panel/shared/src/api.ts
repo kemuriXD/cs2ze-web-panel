@@ -56,6 +56,8 @@ export interface ServerStatus {
   startedAt: string | null;
   uptimeSeconds: number | null;
   image: string;
+  /** Address players connect to: the published host address and game port. Null when the game is published on all interfaces. */
+  connectAddress: string | null;
   rcon: {
     connected: boolean;
     error: string | null;
