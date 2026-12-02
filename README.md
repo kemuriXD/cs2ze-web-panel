@@ -182,6 +182,11 @@ plugins, and recent Compose jobs. The available lifecycle actions are:
 
 The panel remains online while the game server is stopped or recreated.
 
+**Connect** opens the game through a `steam://connect` link. It uses the
+address the game port is published on (`CS2_BIND_ADDR` and the published game
+port), and falls back to the panel's own host name when the game is published
+on every interface.
+
 ### Maps
 
 The Maps page edits `server-config/cs2fixes/maplist.jsonc`. It can resolve Steam
