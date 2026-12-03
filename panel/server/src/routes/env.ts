@@ -14,6 +14,7 @@ import {
   type EnvValidationResult,
 } from "@cs2ze/shared";
 import { requireAuth, type RequestAuth } from "../auth/routes.js";
+import { envChanges } from "../activity.js";
 import { audit } from "../db.js";
 import { dockerInspect } from "../docker/cli.js";
 import { getDrift } from "../drift.js";
@@ -138,7 +139,7 @@ export async function registerEnvRoutes(app: FastifyInstance): Promise<void> {
 
     for (const [key, value] of Object.entries(changes)) setValue(file, key, value);
     await writeEnvFile(file);
-    audit(auth.user, "env.update", Object.keys(changes).sort().join(","), `keys=${Object.keys(changes).length}`);
+    audit(auth.user, "env.update", Object.keys(changes).sort().join(","), `keys=${Object.keys(changes).length}`, envChanges(current, changes));
 
     const appliedLive: EnvPatchResult["appliedLive"] = [];
     const liveSucceeded = new Set<string>();

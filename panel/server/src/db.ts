@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { Job, JobKind, JobState, Role, SessionUser } from "@cs2ze/shared";
 import { config, dbPath } from "./config.js";
 import { hashPassword } from "./auth/password.js";
+import { activityRecord, appendActivity, type ActivityChange } from "./activity.js";
 
 let database: DatabaseSync | null = null;
 
@@ -245,10 +246,12 @@ export function clearLoginFailures(ip: string, username: string): void {
     .run(ip, username.toLowerCase());
 }
 
-export function audit(user: SessionUser | null, action: string, target?: string, detail?: string): void {
+export function audit(user: SessionUser | null, action: string, target?: string, detail?: string, changes?: ActivityChange[]): void {
+  const at = new Date();
   db().prepare(
     "INSERT INTO audit (user_id, username, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-  ).run(user?.id ?? null, user?.username ?? null, action, target ?? null, detail ?? null, new Date().toISOString());
+  ).run(user?.id ?? null, user?.username ?? null, action, target ?? null, detail ?? null, at.toISOString());
+  appendActivity(activityRecord(at, user?.username ?? null, action, target, detail, changes));
 }
 
 interface JobRow {

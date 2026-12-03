@@ -414,6 +414,21 @@ else { console.error("unsupported", args.join(" ")); process.exit(1); }
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM audit WHERE action = 'env.update'").get().count, 1);
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM audit WHERE action = 'env.reveal'").get().count, 1);
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM audit WHERE action = 'playerclasses.update'").get().count, 1);
+
+  const activityFiles = await fs.readdir(path.join(dataDir, "activity"));
+  assert.equal(activityFiles.length, 1);
+  assert.match(activityFiles[0], /^\d{4}-\d{2}\.jsonl$/);
+  const activityText = await fs.readFile(path.join(dataDir, "activity", activityFiles[0]), "utf8");
+  const activity = activityText.trimEnd().split("\n").map((line) => JSON.parse(line));
+  assert.ok(!activity.some((record) => record.action === "auth.login"));
+  const envUpdate = activity.find((record) => record.action === "env.update");
+  assert.equal(envUpdate.user, "testowner");
+  const roundTime = envUpdate.changes.find((change) => change.key === "ZE_ROUND_TIME");
+  assert.equal(roundTime.after, "45");
+  assert.notEqual(roundTime.label, "ZE_ROUND_TIME");
+  assert.equal(envUpdate.changes.find((change) => change.key === "CS2_MAXPLAYERS").restart, true);
+  assert.equal(activity.find((record) => record.action === "env.reveal").target, "CS2_RCONPW");
+  assert.ok(!activity.some((record) => (record.changes ?? []).some((change) => change.before === revealed.value || change.after === revealed.value)));
   database.prepare("UPDATE users SET role = 'operator' WHERE username = 'testowner'").run();
   assert.equal((await get("/api/rcon/commands")).status, 403);
   assert.equal((await get("/api/player-classes")).status, 403);
